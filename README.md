@@ -13,7 +13,6 @@ pip install -r requirements.txt
 ```bash
 python -m src.main --username torvalds
 python -m src.main --username torvalds --format json
-python -m src.main --username torvalds --verbose
 ```
 
 ## Example Output
