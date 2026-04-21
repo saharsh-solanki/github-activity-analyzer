@@ -33,9 +33,7 @@ def _aggregate_by_repo(events: List[Dict]) -> Dict[str, List[Event]]:
         try:
             event = Event(
                 type=e.get('type', 'UnknownEvent'),
-                repo_name=e.get('repo', {}).get('name', 'unknown'),
-                created_at=e.get('created_at', ''),
-                actor=e.get('actor', {}).get('login', 'unknown')
+                repo_name=e.get('repo', {}).get('name', 'unknown')
             )
             by_repo[event.repo_name].append(event)
         except Exception:
