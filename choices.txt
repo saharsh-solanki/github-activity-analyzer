@@ -1,0 +1,14 @@
+# Implementation Choices
+
+## Python
+Quick to write, great for API work. `requests` library is solid, `Counter` is perfect for aggregating events. Type hints for clarity.
+
+## Architecture
+Kept it simple - separate modules for API client, analysis logic, and formatting. Easy to test each piece independently.
+
+## Dependencies
+Just requests and pytest. Considered using `rich` for prettier output but didn't want to add dependencies for a take-home.
+
+## Error Handling
+Specific exceptions for different error types. Retry on 5xx/timeouts, fail fast on 4xx. Clear error messages over clever recovery.
+
