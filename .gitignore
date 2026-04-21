@@ -30,6 +30,10 @@ htmlcov/
 venv/
 ENV/
 env/
+bin/
+lib/
+lib64/
+pyvenv.cfg
 
 # IDEs
 .vscode/
