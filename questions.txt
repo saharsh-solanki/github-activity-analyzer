@@ -1,0 +1,16 @@
+# Questions & Decisions
+
+## Event Pagination
+Decided to only fetch 100 events (no pagination). With 60 req/hour limit for unauth'd requests, pagination would burn through the quota quickly. 100 events is enough for "recent activity" analysis.
+
+## Ownership Detection
+Used simple string matching (check if repo starts with "username/"). Could call the /repos API for each repo to check properly, but that would use 1 API call per repo - not worth it for the rate limit budget. Won't catch org-owned repos but works for personal repos.
+
+## Error Handling
+Retry 5xx errors with backoff (3 attempts). Fail fast on 4xx - those are user errors. Exit codes: 0=success, 1=user error, 2=API error, 3=rate limited.
+
+## Output Format
+Text by default for humans, JSON optional for scripting. Show top 3 events per repo, sorted by activity.
+
+## Testing
+Mock the API responses instead of hitting the live API. Saves rate limit and makes tests reliable.
