@@ -27,6 +27,7 @@ def main():
         events = client.get_user_events(args.username)
         if not events:
             print(f"No recent events found for '{args.username}'")
+            print("Note: GitHub only shows public events from the last 90 days")
             return 0
 
         activities = analyze_user_activity(args.username, events)
