@@ -11,11 +11,10 @@ def main():
     parser = argparse.ArgumentParser(description='Analyze GitHub user activity')
     parser.add_argument('--username', required=True, help='GitHub username')
     parser.add_argument('--format', choices=['text', 'json'], default='text')
-    parser.add_argument('--verbose', action='store_true')
     args = parser.parse_args()
 
     logging.basicConfig(
-        level=logging.DEBUG if args.verbose else logging.INFO,
+        level=logging.INFO,
         format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
     )
     logger = logging.getLogger(__name__)
